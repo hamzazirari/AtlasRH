@@ -4,6 +4,7 @@ import com.atlasrh.atlasrh_api.dto.EmployeeDTO;
 import com.atlasrh.atlasrh_api.dto.EmployeeRequestDTO;
 import com.atlasrh.atlasrh_api.entity.Department;
 import com.atlasrh.atlasrh_api.entity.Employee;
+import com.atlasrh.atlasrh_api.enums.EmployeeStatus;
 import com.atlasrh.atlasrh_api.exception.ConflictException;
 import com.atlasrh.atlasrh_api.exception.ResourceNotFoundException;
 import com.atlasrh.atlasrh_api.mapper.EmployeeMapper;
@@ -53,6 +54,7 @@ public class EmployeeService {
                 .hireDate(requestDTO.getHireDate())
                 .department(department)
                 .manager(manager)
+                .status(EmployeeStatus.ACTIVE)
                 .build();
 
         Employee saved = employeeRepository.save(employee);

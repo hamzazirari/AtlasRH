@@ -46,7 +46,7 @@ public class Employee {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 20)
-    private EmployeeStatus status;
+    private EmployeeStatus status = EmployeeStatus.ACTIVE;
 
     @ManyToOne
     @JoinColumn(name = "department_id", nullable = false)
