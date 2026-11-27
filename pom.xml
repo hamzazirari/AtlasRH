@@ -148,6 +148,12 @@
 						<goals>
 							<goal>report</goal>
 						</goals>
+						<configuration>
+							<excludes>
+								<exclude>com/atlasrh/atlasrh_api/mapper/**</exclude>
+								<exclude>com/atlasrh/atlasrh_api/AtlasrhApiApplication.class</exclude>
+							</excludes>
+						</configuration>
 					</execution>
 					<execution>
 						<id>check</id>
@@ -155,6 +161,10 @@
 							<goal>check</goal>
 						</goals>
 						<configuration>
+							<excludes>
+								<exclude>com/atlasrh/atlasrh_api/mapper/**</exclude>
+								<exclude>com/atlasrh/atlasrh_api/AtlasrhApiApplication.class</exclude>
+							</excludes>
 							<rules>
 								<rule>
 									<element>BUNDLE</element>

@@ -19,6 +19,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -190,5 +191,28 @@ class ContractServiceTest {
         assertThatThrownBy(() -> contractService.terminate(1L))
                 .isInstanceOf(ConflictException.class)
                 .hasMessageContaining("déjà terminé");
+    }
+
+    // Teste la récupération de l'historique des contrats d'un employé existant -> doit retourner la liste
+    @Test
+    void shouldReturnContractHistoryForExistingEmployee() {
+        when(employeeRepository.findById(1L)).thenReturn(Optional.of(employee));
+        when(contractRepository.findByEmployeeIdOrderByStartDateDesc(1L))
+                .thenReturn(List.of(contract));
+        when(contractMapper.toDto(contract)).thenReturn(contractDTO);
+
+        List<ContractDTO> result = contractService.getHistory(1L);
+
+        assertThat(result).hasSize(1);
+        assertThat(result.get(0).getType()).isEqualTo(ContractType.CDI);
+    }
+
+    // Teste la récupération de l'historique pour un employé inexistant -> doit lever ResourceNotFoundException
+    @Test
+    void shouldThrowNotFoundWhenGettingHistoryForNonExistentEmployee() {
+        when(employeeRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> contractService.getHistory(99L))
+                .isInstanceOf(ResourceNotFoundException.class);
     }
 }
